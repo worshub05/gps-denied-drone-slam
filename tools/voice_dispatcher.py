@@ -11,7 +11,7 @@ Commands (std_msgs/String on /voice/command):
 
 Safety rules:
   - stop / hover / land / go home are accepted at any time while airborne
-  - a route starts only while hovering at home (within HOME_RADIUS of takeoff), so the
+  - a route starts only while hovering within HOME_RADIUS of its own first waypoint, so the
     drone never flies straight across the map between routes
   - a new route is refused while another route is running (say "stop" first)
   - anything else, or a command that does not fit the current state, is ignored

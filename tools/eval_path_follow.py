@@ -33,7 +33,8 @@ while r.has_next():
 gt = np.array(gt)
 origin = gt[0]                       # takeoff point (drone on the ground)
 xy = gt[:, :2] - origin[:2]          # world -> map frame
-air = gt[:, 2] > origin[2] + 1.5
+GROUND_Z = float(os.environ.get('GROUND_Z', origin[2]))   # set when the bag starts in the air
+air = gt[:, 2] > GROUND_Z + 1.5
 A = xy[air]
 
 

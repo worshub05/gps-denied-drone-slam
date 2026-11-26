@@ -1,1 +1,5 @@
-airborne samples: 0
+airborne samples: 13432
+distance from planned route: mean 0.39 m, max 1.53 m
+real clearance from obstacles: min 2.34 m (planned min was set by the planner)
+landing point vs goal: 8.59 m
+saved /home/shub_2605/gpsdenied_ws/results/plots/flown_voice_day30_b.png
