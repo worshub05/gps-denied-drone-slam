@@ -23,3 +23,16 @@ Fix after the test: a route now starts only within 1 m of that route's own first
 straight across the map to a route start.
 
 Not yet tested: "stop" during a route (planned for the Day 31 voice flight).
+
+## Route-following result and a new drift observation
+
+Scores (bag started airborne, scored with GROUND_Z=0.1): mean 0.39 m, max 1.53 m from route,
+min clearance 2.34 m. Plot: `results/plots/flown_voice_day30_b.png`.
+
+The out leg matched earlier runs. The larger numbers come from the ~65 s hover at the far
+end of the route (0, 11), where the drone really drifted ~1.2 m north while SLAM still
+reported it on station; the return leg started from there and rejoined the route by (6, 10).
+At that spot the lidar sees the wall to the south but open space to the north, the same
+degeneracy as finding 5, now north-south. Earlier runs landed straight away and never
+hovered there long enough to show it. Candidate fix (Phase C): add geometry north of the
+goal, or keep long hovers out of open areas.
