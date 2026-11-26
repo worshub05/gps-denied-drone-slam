@@ -36,7 +36,7 @@ ALT = 3.0               # m, flight height
 ARRIVE_DISTANCE = 0.5   # m, same corner-hold rule as follow_path.py
 ARRIVE_SPEED = 0.3      # m/s
 HOLD_TIME = 1.5         # s
-HOME_RADIUS = 1.0       # m, routes may only start this close to the takeoff point
+HOME_RADIUS = 1.0       # m, a route may only start this close to its own first waypoint
 
 MAPS = os.path.expanduser('~/gpsdenied_ws/maps')
 ROUTES = {
@@ -170,8 +170,9 @@ class VoiceDispatcher(Node):
                 self.say(f'"{cmd}" refused: busy with "{self.route_name}", say stop first')
             elif self.state != HOLD:
                 self.say(f'"{cmd}" refused: say take off first')
-            elif self.dist_home() > HOME_RADIUS:
-                self.say(f'"{cmd}" refused: {self.dist_home():.1f} m from home, say go home first')
+            elif math.dist(self.pos[:2], self.routes[cmd][0][:2]) > HOME_RADIUS:
+                d = math.dist(self.pos[:2], self.routes[cmd][0][:2])
+                self.say(f'"{cmd}" refused: {d:.1f} m from the route start, say go home first')
             elif self.pos[2] > -(ALT - 0.5):
                 self.say(f'"{cmd}" refused: still climbing')
             else:
