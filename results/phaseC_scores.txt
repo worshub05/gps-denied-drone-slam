@@ -1,0 +1,9 @@
+v1b | hover near goal [0.0, 11.0]: 92 s
+v1b | true distance from goal: mean 0.51 m, max 1.99 m
+v1b | average offset: east +0.04 m, north +0.48 m
+v1b | SLAM error during hover: mean 0.49 m, max 0.77 m
+v1b route | airborne samples: 11548
+v1b route | distance from planned route: mean 0.41 m, max 1.14 m
+v1b route | real clearance from obstacles: min 2.20 m (planned min was set by the planner)
+v1b route | landing point vs goal: 4.57 m
+v1b route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_goalhover_v1b.png
