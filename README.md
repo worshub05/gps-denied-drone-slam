@@ -92,9 +92,11 @@ Details: [Day 15](results/day15_mapping.md), [Day 16](results/day16_planner.md),
 | Route, 3x IMU noise + 3x lidar noise | mean 0.21 m, max 0.76 m, min clearance 2.40 m, landed 0.38 m from goal |
 | Hover, 3 m/s wind + gusts to 10 m/s | 8.4 deg tilt, SLAM error max 0.19 m, drift max 0.65 m while holding height |
 | Route, same wind | mean 0.14 m, max 0.53 m, min clearance 2.20 m, landed 0.69 m from goal |
+| Hover 2 min at goal behind 2 m wall (`v1b`) | SLAM error 0.49 m, drifted 0.47 m north |
+| Same, 4 m wall added north of goal (`v1c`) | SLAM error 0.09 m, drift 0.08 m; route mean 0.07 m |
 
 Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.md),
-[Day 25](results/day25_noise.md), [Day 26](results/day26_wind.md).
+[Day 25](results/day25_noise.md), [Day 26](results/day26_wind.md), [Phase C](results/phaseC_walls.md).
 
 ## Key findings
 
@@ -132,6 +134,12 @@ Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.m
    behind-wall route was followed as well as in calm air (mean 0.14 m, max 0.53 m). Landing
    drifted downwind (0.69 m vs 0.37 m calm). The preflight check also caught one SLAM startup
    failure before takeoff (single run); see [Day 26](results/day26_wind.md).
+
+9. **Obstacles below flight height don't anchor SLAM.** Hovering behind a 2 m wall at 3 m
+   height, SLAM slid 0.5 m north-south (drift = SLAM error, so control was fine). Adding one
+   4 m wall north of the goal cut SLAM error from 0.49 m to 0.09 m and route deviation to
+   0.07 m mean. The same degeneracy as finding 5, now in the other axis (single run per world);
+   see [Phase C](results/phaseC_walls.md).
 
 ## Limitations
 
