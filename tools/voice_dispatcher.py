@@ -6,6 +6,7 @@ Commands (std_msgs/String on /voice/command):
   hover / stop        hold the current position (stop also cancels a route)
   go behind the wall  fly maps/path_behind_wall.json, then hover at the end
   go past the rock    fly maps/path_past_rock.json, then hover at the end
+  fly the square      fly maps/path_forest_square.json (forest world), then hover
   go home             retrace the last route back to the takeoff point, then hover
   land                land where it is (PX4 auto-land), always accepted when airborne
 
@@ -42,6 +43,7 @@ MAPS = os.path.expanduser('~/gpsdenied_ws/maps')
 ROUTES = {
     'go behind the wall': os.path.join(MAPS, 'path_behind_wall.json'),
     'go past the rock': os.path.join(MAPS, 'path_past_rock.json'),
+    'fly the square': os.path.join(MAPS, 'path_forest_square.json'),
 }
 
 IDLE, ARMING, HOLD, ROUTE, LANDING = 'IDLE', 'ARMING', 'HOLD', 'ROUTE', 'LANDING'
@@ -54,7 +56,7 @@ class VoiceDispatcher(Node):
                          durability=DurabilityPolicy.TRANSIENT_LOCAL,
                          history=HistoryPolicy.KEEP_LAST, depth=1)
         self.routes = {k: [tuple(w) for w in json.load(open(p))['waypoints_px4']]
-                       for k, p in ROUTES.items()}
+                       for k, p in ROUTES.items() if os.path.exists(p)}
         self.offset_us = None
         self.pos = None
         self.vel = (0.0, 0.0, 0.0)

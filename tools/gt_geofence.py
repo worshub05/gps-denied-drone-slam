@@ -14,6 +14,16 @@ if os.environ.get('GPSD_WORLD', 'outdoor_v1').startswith(('outdoor_v1b', 'outdoo
     EXCLUDE.update({'east_wall': (10.85, 13.2, -5.0, 7.0), 'west_wall': (-8.2, -5.8, -5.0, 7.0)})
 
 
+if os.environ.get('GPSD_WORLD', '').startswith('forest'):
+    # forest_v1: box around the 8 m square route, keep-out 1 m around every trunk
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from forest_layout import TREES
+    LIMITS = {'x_min': -2.0, 'x_max': 12.0, 'y_min': -2.0, 'y_max': 12.0, 'z_max': 5.0}
+    EXCLUDE = {f'tree_{i}': (x - r - 1, x + r + 1, y - r - 1, y + r + 1)
+               for i, (x, y, r, h) in enumerate(TREES)}
+
+
 class Geofence(Node):
     def __init__(self):
         super().__init__('gt_geofence')
