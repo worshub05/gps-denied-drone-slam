@@ -8,3 +8,13 @@ v1b route | distance from planned route: mean 0.41 m, max 1.14 m
 v1b route | real clearance from obstacles: min 2.20 m (planned min was set by the planner)
 v1b route | landing point vs goal: 4.57 m
 v1b route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_goalhover_v1b.png
+v1c | hover window taken from /voice/status
+v1c | hover near goal [0.0, 11.0]: 130 s
+v1c | true distance from goal: mean 0.09 m, max 0.18 m
+v1c | average offset: east +0.02 m, north +0.08 m
+v1c | SLAM error during hover: mean 0.09 m, max 0.11 m
+v1c route | airborne samples: 20855
+v1c route | distance from planned route: mean 0.07 m, max 0.30 m
+v1c route | real clearance from obstacles: min 2.20 m (planned min was set by the planner)
+v1c route | landing point vs goal: 10.88 m
+v1c route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_goalhover_v1c.png
