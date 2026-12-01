@@ -24,6 +24,12 @@ if os.environ.get('GPSD_WORLD', '').startswith('forest'):
                for i, (x, y, r, h) in enumerate(TREES)}
 
 
+if os.environ.get('GPSD_WORLD', '').startswith('corridor'):
+    # corridor_v1: walls at world y = -2 and 4 (centre line y = 1), flight along x from 1 to 31
+    LIMITS = {'x_min': -3.0, 'x_max': 38.0, 'y_min': -0.5, 'y_max': 2.5, 'z_max': 5.0}
+    EXCLUDE = {}
+
+
 class Geofence(Node):
     def __init__(self):
         super().__init__('gt_geofence')
@@ -33,6 +39,9 @@ class Geofence(Node):
 
     def on_gt(self, msg):
         p = msg.pose.pose.position
+        if self.tripped and p.z < 0.4:
+            self.tripped = False        # landed: re-arm for the next flight
+            self.get_logger().info('landed, geofence re-armed')
         if self.tripped or p.z < 1.0:
             return
         inside = (LIMITS['x_min'] < p.x < LIMITS['x_max'] and

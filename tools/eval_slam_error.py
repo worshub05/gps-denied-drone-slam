@@ -43,4 +43,9 @@ print(f'airborne: {t1 - t0:.0f} s, {dist:.1f} m flown')
 print(f'SLAM horizontal error: mean {h.mean():.2f} m, RMSE {np.sqrt((h**2).mean()):.2f} m, max {h.max():.2f} m')
 print(f'SLAM vertical error:   mean {v.mean():.2f} m, max {v.max():.2f} m')
 print(f'final SLAM error: {h[-1]:.2f} m')
+far = int(np.argmax(np.linalg.norm(G[j][:, :2], axis=1)))
+print(f'SLAM error along east / north (mean abs): {np.abs(d[:, 0]).mean():.2f} / {np.abs(d[:, 1]).mean():.2f} m'
+      f' (max {np.abs(d[:, 0]).max():.2f} / {np.abs(d[:, 1]).max():.2f} m)')
+print(f'at the farthest point ({np.linalg.norm(G[j][far, :2]):.1f} m from takeoff): '
+      f'SLAM error east {d[far, 0]:+.2f}, north {d[far, 1]:+.2f} m')
 print(f'landed {np.linalg.norm(G[-1, :2]):.2f} m from takeoff (east {G[-1,0]:+.2f}, north {G[-1,1]:+.2f})')

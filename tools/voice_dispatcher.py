@@ -7,6 +7,7 @@ Commands (std_msgs/String on /voice/command):
   go behind the wall  fly maps/path_behind_wall.json, then hover at the end
   go past the rock    fly maps/path_past_rock.json, then hover at the end
   fly the square      fly maps/path_forest_square.json (forest world), then hover
+  run the corridor    fly 30 m along the corridor and back (corridor world), then hover
   go home             retrace the last route back to the takeoff point, then hover
   land                land where it is (PX4 auto-land), always accepted when airborne
 
@@ -44,6 +45,7 @@ ROUTES = {
     'go behind the wall': os.path.join(MAPS, 'path_behind_wall.json'),
     'go past the rock': os.path.join(MAPS, 'path_past_rock.json'),
     'fly the square': os.path.join(MAPS, 'path_forest_square.json'),
+    'run the corridor': os.path.join(MAPS, 'path_corridor_run.json'),
 }
 
 IDLE, ARMING, HOLD, ROUTE, LANDING = 'IDLE', 'ARMING', 'HOLD', 'ROUTE', 'LANDING'

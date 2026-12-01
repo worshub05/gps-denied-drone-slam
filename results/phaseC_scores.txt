@@ -31,3 +31,14 @@ forest | landed 0.06 m from takeoff (east +0.02, north -0.06)
 forest route | airborne samples: 25129
 forest route | distance from planned route: mean 0.05 m, max 0.32 m
 forest route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_forest_square_b.png
+corridor | airborne: 199 s, 347.5 m flown
+corridor | SLAM horizontal error: mean 68.43 m, RMSE 120.15 m, max 328.35 m
+corridor | SLAM vertical error:   mean 0.03 m, max 0.12 m
+corridor | final SLAM error: 328.35 m
+corridor | SLAM error along east / north (mean abs): 67.80 / 8.48 m (max 322.46 / 61.91 m)
+corridor | at the farthest point (325.2 m from takeoff): SLAM error east -322.46, north -61.91 m
+corridor | landed 335.62 m from takeoff (east +328.99, north +66.39)
+corridor route | airborne samples: 8667
+corridor route | distance from planned route: mean 101.81 m, max 295.87 m
+corridor route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_corridor_run.png
+# NOTE: the 'corridor' lines above come from bag corridor_unfenced_runaway: two flights in one recording, the fence tripped on the first and was not restarted, so the second ran unprotected. Not a clean result.
