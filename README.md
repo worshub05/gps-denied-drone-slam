@@ -94,9 +94,10 @@ Details: [Day 15](results/day15_mapping.md), [Day 16](results/day16_planner.md),
 | Route, same wind | mean 0.14 m, max 0.53 m, min clearance 2.20 m, landed 0.69 m from goal |
 | Hover 2 min at goal behind 2 m wall (`v1b`) | SLAM error 0.49 m, drifted 0.47 m north |
 | Same, 4 m wall added north of goal (`v1c`) | SLAM error 0.09 m, drift 0.08 m; route mean 0.07 m |
+| Square route in a 36-tree forest, no walls (`forest_v1`) | SLAM error mean 0.05 m, max 0.20 m; route mean 0.05 m |
 
 Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.md),
-[Day 25](results/day25_noise.md), [Day 26](results/day26_wind.md), [Phase C](results/phaseC_walls.md).
+[Day 25](results/day25_noise.md), [Day 26](results/day26_wind.md), [Phase C walls](results/phaseC_walls.md), [Phase C forest](results/phaseC_forest.md).
 
 ## Key findings
 
@@ -140,6 +141,11 @@ Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.m
    4 m wall north of the goal cut SLAM error from 0.49 m to 0.09 m and route deviation to
    0.07 m mean. The same degeneracy as finding 5, now in the other axis (single run per world);
    see [Phase C](results/phaseC_walls.md).
+
+10. **A forest of thin trunks is easy for lidar SLAM.** Flying an 8 m square among 36 tree
+    trunks with no walls, FAST-LIO2 error averaged 0.05 m (max 0.20 m), as good as the walled
+    world. The trunks give structure in every direction, consistent with finding 9
+    (single run, route in clear lanes); see [Phase C](results/phaseC_forest.md).
 
 ## Limitations
 

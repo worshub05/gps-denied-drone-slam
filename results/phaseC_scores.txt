@@ -18,3 +18,16 @@ v1c route | distance from planned route: mean 0.07 m, max 0.30 m
 v1c route | real clearance from obstacles: min 2.20 m (planned min was set by the planner)
 v1c route | landing point vs goal: 10.88 m
 v1c route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_goalhover_v1c.png
+v1c whole flight | airborne: 271 s, 54.8 m flown
+v1c whole flight | SLAM horizontal error: mean 0.08 m, RMSE 0.09 m, max 0.21 m
+v1c whole flight | SLAM vertical error:   mean 0.08 m, max 0.25 m
+v1c whole flight | final SLAM error: 0.11 m
+v1c whole flight | landed 0.12 m from takeoff (east -0.02, north +0.12)
+forest | airborne: 316 s, 39.9 m flown
+forest | SLAM horizontal error: mean 0.05 m, RMSE 0.06 m, max 0.20 m
+forest | SLAM vertical error:   mean 0.01 m, max 0.19 m
+forest | final SLAM error: 0.05 m
+forest | landed 0.06 m from takeoff (east +0.02, north -0.06)
+forest route | airborne samples: 25129
+forest route | distance from planned route: mean 0.05 m, max 0.32 m
+forest route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_forest_square_b.png
