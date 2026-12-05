@@ -95,6 +95,7 @@ Details: [Day 15](results/day15_mapping.md), [Day 16](results/day16_planner.md),
 | Hover 2 min at goal behind 2 m wall (`v1b`) | SLAM error 0.49 m, drifted 0.47 m north |
 | Same, 4 m wall added north of goal (`v1c`) | SLAM error 0.09 m, drift 0.08 m; route mean 0.07 m |
 | Square route in a 36-tree forest, no walls (`forest_v1`) | SLAM error mean 0.05 m, max 0.20 m; route mean 0.05 m |
+| Hover in a 6 m wide corridor (`corridor_v1`) | SLAM blind along the corridor: error up to 7.4 m east, 0.02 m north; landed 9.1 m from takeoff |
 
 Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.md),
 [Day 25](results/day25_noise.md), [Day 26](results/day26_wind.md), [Phase C walls](results/phaseC_walls.md), [Phase C forest](results/phaseC_forest.md).
@@ -146,6 +147,13 @@ Details: [Day 23](results/day23_walls_test.md), [Day 24](results/day24_repeats.m
     trunks with no walls, FAST-LIO2 error averaged 0.05 m (max 0.20 m), as good as the walled
     world. The trunks give structure in every direction, consistent with finding 9
     (single run, route in clear lanes); see [Phase C](results/phaseC_forest.md).
+11. **A featureless corridor defeats lidar SLAM along its axis, and the fence cannot contain the drift.**
+    In a 6 m wide corridor between two long walls (`corridor_v1`), a hover drifted 9.1 m along the
+    corridor in 8 s while SLAM stayed within 0.6 m of the origin (SLAM error up to 7.4 m east,
+    0.02 m north, 0.03 m vertical). The failure is silent. A ground-truth geofence tripped at the
+    3 m limit, but PX4 lands on the same estimate and the drone came down about 6 m past the limit,
+    so fence margins must include drift during landing. The cause of the initial push is not
+    diagnosed. Details: `results/phaseC_corridor.md`.
 
 ## Limitations
 
