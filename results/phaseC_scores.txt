@@ -42,3 +42,10 @@ corridor route | airborne samples: 8667
 corridor route | distance from planned route: mean 101.81 m, max 295.87 m
 corridor route | saved /home/shub_2605/gpsdenied_ws/results/plots/flown_corridor_run.png
 # NOTE: the 'corridor' lines above come from bag corridor_unfenced_runaway: two flights in one recording, the fence tripped on the first and was not restarted, so the second ran unprotected. Not a clean result.
+corridor hover | airborne: 7 s, 7.4 m flown
+corridor hover | SLAM horizontal error: mean 3.63 m, RMSE 4.18 m, max 7.39 m
+corridor hover | SLAM vertical error:   mean 0.03 m, max 0.10 m
+corridor hover | final SLAM error: 7.39 m
+corridor hover | SLAM error along east / north (mean abs): 3.63 / 0.02 m (max 7.39 / 0.03 m)
+corridor hover | at the farthest point (7.4 m from takeoff): SLAM error east +7.39, north +0.01 m
+corridor hover | landed 9.09 m from takeoff (east -9.09, north +0.17)
